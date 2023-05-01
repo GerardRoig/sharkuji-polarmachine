@@ -10,10 +10,9 @@ import es.uji.vj1229.framework.SpriteSheet
 
 object Assets {
 
+    private var widthScreen = 1920
     private const val PARALLAX_LAYER_SPEEDS = "0,0,1,1,2,2,3,3,4,4,5,5" // Speed multipliers for each layer, separated by commas
     lateinit var sharkSpriteSheet : SpriteSheet
-    const val SHARK_SHEET_WIDTH = 220
-    const val SHARK_SHEET_HEIGHT = 211
     lateinit var parallaxLayers: List<ParallaxLayer>
     lateinit var sharkImage: Bitmap
     lateinit var sharkAnimation: AnimatedBitmap
@@ -24,34 +23,28 @@ object Assets {
     lateinit var sharkAnimationDown: AnimatedBitmap
 
     // size in pixels of each frame in the file coin.png
-    private const val COIN_SHEET_SIDE = 24
     lateinit var coinImage: Bitmap
     private lateinit var coinSpriteSheet: SpriteSheet
     lateinit var coinAnimation: AnimatedBitmap
 
     // size in pixels of each frame in the file mines.png
-    private const val MINE_SHEET_SIDE = 144
     lateinit var mineImage: Bitmap
     private lateinit var mineSpriteSheet: SpriteSheet
     lateinit var mineAnimation: AnimatedBitmap
 
     //Fish
-    private const val ANGLER_SHEET_SIDE = 48
     lateinit var anglerImage: Bitmap
     private lateinit var anglerSpriteSheet: SpriteSheet
     lateinit var anglerAnimation: AnimatedBitmap
 
-    private const val WORM_SHEET_SIDE = 36
     lateinit var wormImage: Bitmap
     private lateinit var wormSpriteSheet: SpriteSheet
     lateinit var wormAnimation: AnimatedBitmap
 
-    private const val DOLPH_SHEET_SIDE = 48
     lateinit var dolphImage: Bitmap
     private lateinit var dolphSpriteSheet: SpriteSheet
     lateinit var dolphAnimation: AnimatedBitmap
 
-    private const val HIPPO_SHEET_SIDE = 48
     lateinit var hippoImage: Bitmap
     private lateinit var hippoSpriteSheet: SpriteSheet
     lateinit var hippoAnimation: AnimatedBitmap
@@ -67,12 +60,10 @@ object Assets {
     lateinit var directionImage: Bitmap
     lateinit var directionSpriteSheet: SpriteSheet
 
-    private const val EXPLOSION_SHEET_SIDE = 192
     lateinit var explosionImage: Bitmap
     private lateinit var explosionSpriteSheet: SpriteSheet
     lateinit var explosionAnimation: AnimatedBitmap
 
-    private const val BLOOD_SHEET_SIDE = 192
     lateinit var bloodImage: Bitmap
     private lateinit var bloodSpriteSheet: SpriteSheet
     lateinit var bloodAnimation: AnimatedBitmap
@@ -86,6 +77,7 @@ object Assets {
     lateinit var originalLifeImage : Bitmap
 
     fun createAssets( context: Context, width: Int, height: Int) {
+        widthScreen = width
         val resources = context.resources
 
         val layerBitmapIds = arrayOf(
@@ -123,45 +115,45 @@ object Assets {
         // Load the shark image and create the animation
         sharkImage = BitmapFactory.decodeResource(resources, R.drawable.shark)
 
-        sharkSpriteSheet = SpriteSheet(sharkImage, SHARK_SHEET_HEIGHT, SHARK_SHEET_WIDTH)
-        sharkAnimationRight = createAnimation(2, 150, sharkSpriteSheet, 4, true)
-        sharkAnimationLeft = createAnimation(1, 150, sharkSpriteSheet, 4, true)
-        sharkAnimationUp = createAnimation(3, 150, sharkSpriteSheet, 4, true)
-        sharkAnimationDown = createAnimation(0, 150, sharkSpriteSheet, 4, true)
+        sharkSpriteSheet = SpriteSheet(sharkImage, sharkImage.height / 4, sharkImage.width / 4)
+        sharkAnimationRight = createAnimation(2, normalizeSize(150f), sharkSpriteSheet, 4, true)
+        sharkAnimationLeft = createAnimation(1, normalizeSize(150f), sharkSpriteSheet, 4, true)
+        sharkAnimationUp = createAnimation(3, normalizeSize(150f), sharkSpriteSheet, 4, true)
+        sharkAnimationDown = createAnimation(0, normalizeSize(150f), sharkSpriteSheet, 4, true)
         sharkAnimation = sharkAnimationRight
 
         // Load the coin sprite sheet
         coinImage = BitmapFactory.decodeResource(resources, R.drawable.coin)
-        coinSpriteSheet = SpriteSheet(coinImage, COIN_SHEET_SIDE, COIN_SHEET_SIDE)
-        coinAnimation = createAnimation(0, 33, coinSpriteSheet, 5, true)
+        coinSpriteSheet = SpriteSheet(coinImage, coinImage.height, coinImage.height)
+        coinAnimation = createAnimation(0, normalizeSize(33f), coinSpriteSheet, 5, true)
 
         // Load the mine sprite sheet
         mineImage = BitmapFactory.decodeResource(resources, R.drawable.mines)
-        mineSpriteSheet = SpriteSheet(mineImage, MINE_SHEET_SIDE, MINE_SHEET_SIDE)
-        mineAnimation = createAnimation(5, 100, mineSpriteSheet, 8, true)
+        mineSpriteSheet = SpriteSheet(mineImage, mineImage.height / 6, mineImage.height / 6)
+        mineAnimation = createAnimation(5, normalizeSize(100f), mineSpriteSheet, 8, true)
 
         //Fishes
         anglerImage = BitmapFactory.decodeResource(resources, R.drawable.angler)
-        anglerSpriteSheet = SpriteSheet(anglerImage, ANGLER_SHEET_SIDE, ANGLER_SHEET_SIDE)
-        anglerAnimation = createAnimation(0, 50, anglerSpriteSheet, 4, true)
+        anglerSpriteSheet = SpriteSheet(anglerImage, anglerImage.height, anglerImage.height)
+        anglerAnimation = createAnimation(0, normalizeSize(50f), anglerSpriteSheet, 4, true)
 
         wormImage = BitmapFactory.decodeResource(resources, R.drawable.worm)
-        wormSpriteSheet = SpriteSheet(wormImage, WORM_SHEET_SIDE, WORM_SHEET_SIDE)
-        wormAnimation = createAnimation(0, 40, wormSpriteSheet, 4, true)
+        wormSpriteSheet = SpriteSheet(wormImage, wormImage.height, wormImage.height)
+        wormAnimation = createAnimation(0, normalizeSize(40f), wormSpriteSheet, 4, true)
 
         dolphImage = BitmapFactory.decodeResource(resources, R.drawable.dolph)
-        dolphSpriteSheet = SpriteSheet(dolphImage, DOLPH_SHEET_SIDE, DOLPH_SHEET_SIDE)
-        dolphAnimation = createAnimation(0, 50, dolphSpriteSheet, 3, true)
+        dolphSpriteSheet = SpriteSheet(dolphImage, dolphImage.height, dolphImage.height)
+        dolphAnimation = createAnimation(0, normalizeSize(50f), dolphSpriteSheet, 3, true)
 
         hippoImage = BitmapFactory.decodeResource(resources, R.drawable.hippo)
-        hippoSpriteSheet = SpriteSheet(hippoImage, HIPPO_SHEET_SIDE, HIPPO_SHEET_SIDE)
-        hippoAnimation = createAnimation(0, 50, hippoSpriteSheet, 2, true)
+        hippoSpriteSheet = SpriteSheet(hippoImage, hippoImage.height, hippoImage.height)
+        hippoAnimation = createAnimation(0, normalizeSize(50f), hippoSpriteSheet, 2, true)
 
         val originalSubmarineImage = BitmapFactory.decodeResource(resources, R.drawable.submarine)
         submarineImage = Bitmap.createScaledBitmap(
             originalSubmarineImage,
-            -100,
-            80,
+            -normalizeSize(100f).toInt(),
+            normalizeSize(80f).toInt(),
             false
         )
 
@@ -173,47 +165,58 @@ object Assets {
 
         // Load the number sprite sheet
         numberImage = BitmapFactory.decodeResource(resources, R.drawable.number)
-        numberSpriteSheet = SpriteSheet(numberImage, 18, 21)
+        numberSpriteSheet = SpriteSheet(numberImage, numberImage.height, numberImage.width/10)
 
         // Load the direction sprite sheet
         directionImage = BitmapFactory.decodeResource(resources, R.drawable.direction)
-        directionSpriteSheet = SpriteSheet(directionImage, 95, 131)
+        directionSpriteSheet = SpriteSheet(directionImage, directionImage.height, directionImage.width/4)
 
         explosionImage = BitmapFactory.decodeResource(resources, R.drawable.explosion)
-        explosionSpriteSheet = SpriteSheet(explosionImage, EXPLOSION_SHEET_SIDE, EXPLOSION_SHEET_SIDE)
-        explosionAnimation = createAnimation(0, 70, explosionSpriteSheet, 12, false)
+        explosionSpriteSheet = SpriteSheet(explosionImage, explosionImage.height, explosionImage.height)
+        explosionAnimation = createAnimation(0, normalizeSize(70f), explosionSpriteSheet, 12, false)
 
         bloodImage = BitmapFactory.decodeResource(resources, R.drawable.blood)
-        bloodSpriteSheet = SpriteSheet(bloodImage, BLOOD_SHEET_SIDE, BLOOD_SHEET_SIDE)
-        bloodAnimation = createAnimation(0, 70, bloodSpriteSheet, 14, false)
+        bloodSpriteSheet = SpriteSheet(bloodImage, bloodImage.height, bloodImage.height)
+        bloodAnimation = createAnimation(0, normalizeSize(70f), bloodSpriteSheet, 14, false)
 
-        greyImage = BitmapFactory.decodeResource(resources, R.drawable.grey)
+        //greyImage = BitmapFactory.decodeResource(resources, R.drawable.grey)
+        var originalGreyImage = BitmapFactory.decodeResource(resources, R.drawable.grey)
+        greyImage = Bitmap.createScaledBitmap(
+            originalGreyImage,
+            normalizeSize(originalGreyImage.width.toFloat()).toInt(),
+            normalizeSize(originalGreyImage.height.toFloat()).toInt(),
+            false
+        )
 
         originalLifeImage = BitmapFactory.decodeResource(resources, R.drawable.life)
         lifeImage = Bitmap.createScaledBitmap(
             originalLifeImage,
-            originalLifeImage.width,
-            originalLifeImage.height,
+            normalizeSize(originalLifeImage.width.toFloat()).toInt(),
+            normalizeSize(originalLifeImage.height.toFloat()).toInt(),
             false
         )
 
         val originalEnergyImage = BitmapFactory.decodeResource(resources, R.drawable.energy)
         energyImage = Bitmap.createScaledBitmap(
             originalEnergyImage,
-            30,
-            40,
+            normalizeSize(30f).toInt(),
+            normalizeSize(40f).toInt(),
             false)
     }
 
-    private fun createAnimation(row: Int, side: Int, spriteSheet: SpriteSheet, n: Int, loop: Boolean): AnimatedBitmap {
+    private fun createAnimation(row: Int, side: Float, spriteSheet: SpriteSheet, n: Int, loop: Boolean): AnimatedBitmap {
         val frames = Array<Bitmap>(n) {
-            val sprite = spriteSheet!!.getScaledSprite(row, it, side, side)
-            with (Graphics(side, side)) {
+            val sprite = spriteSheet.getScaledSprite(row, it, side.toInt(), side.toInt())
+            with (Graphics(side.toInt(), side.toInt())) {
                 drawBitmap(sprite, 0f, 0f)
                 frameBuffer
             }
         }
         return AnimatedBitmap(0.8f, loop, *frames)
+    }
+
+    fun normalizeSize(size : Float) : Float{
+        return (size / 800f) * widthScreen.toFloat()
     }
 }
 

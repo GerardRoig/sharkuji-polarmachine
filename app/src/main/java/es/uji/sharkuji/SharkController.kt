@@ -26,9 +26,9 @@ class SharkController(private val view: SharkView, private val model: SharkModel
                 val gesture = gestureDetector.onTouchUp(xn,yn)
                 if (gesture == GestureDetector.Gestures.CLICK){
                     if (model.click == 1)
-                        model.sharkSpeed = 1.5f
+                        model.sharkSpeed = Assets.normalizeSize(1.5f)
                     else if (model.click > 1) {
-                        model.sharkSpeed = 4f
+                        model.sharkSpeed = Assets.normalizeSize(4f)
                         if (model.sharkHP - 10 <= 1) model.sharkHP = 1
                         else  model.sharkHP -= 10
                     }

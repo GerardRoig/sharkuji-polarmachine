@@ -76,8 +76,6 @@ class MainActivity : GameActivity(), SharkView {
         if (screenWidth == 0f)
             return null
 
-        // Clear the graphics object
-        graphics.clear(BACKGROUND_COLOR)
 
         // Draw the parallax layers
         for (i in 0 until Assets.parallaxLayers.size) {
@@ -140,25 +138,25 @@ class MainActivity : GameActivity(), SharkView {
 
             //Interface
             graphics.drawBitmap(
-                Assets.energyImage, 30f, screenHeight - 40f)
+                Assets.energyImage, Assets.normalizeSize(30f), screenHeight - Assets.normalizeSize(40f))
 
             graphics.drawBitmap(
-                Assets.greyImage, 70f, screenHeight - 30f)
+                Assets.greyImage, Assets.normalizeSize(70f), screenHeight - Assets.normalizeSize(30f))
 
             graphics.drawBitmap(
-                Assets.lifeImage, 70f, screenHeight - 30f)
+                Assets.lifeImage, Assets.normalizeSize(70f), screenHeight - Assets.normalizeSize(30f))
 
 
             // Draw a coin
             graphics.drawBitmap(
-                Assets.coinAnimation.currentFrame, 220f,screenHeight - 37f)
+                Assets.coinAnimation.currentFrame,  screenWidth/2 - Assets.normalizeSize(50f),screenHeight -  Assets.normalizeSize(37f))
 
             //Draw coin counter
             graphics.drawBitmap(
-                Assets.numberSpriteSheet.getSprite (0, model.coinsCollected), 250f, screenHeight - 30f)
+                Assets.numberSpriteSheet.getSprite (0, model.coinsCollected),  screenWidth/2 - Assets.normalizeSize(15f), screenHeight -  Assets.normalizeSize(28f))
 
             graphics.drawBitmap(
-                Assets.directionSpriteSheet.getSprite (0, model.dir), 270f, screenHeight - 68f)
+                Assets.directionSpriteSheet.getSprite (0, model.dir),  screenWidth/2 + Assets.normalizeSize(5f), screenHeight -  Assets.normalizeSize(55f))
 
 
             //Draw the submarine
@@ -166,23 +164,25 @@ class MainActivity : GameActivity(), SharkView {
             if (!model.shot) model.Shoot()
 
             graphics.drawBitmap(
-                Assets.submarineImage, model.submarinePosX, -15f)
+                Assets.submarineImage, model.submarinePosX, - Assets.normalizeSize(15f))
 
         }
         else {
             //TOUCH THE SCREEN TO START
             graphics.drawBitmap(
-                Assets.touchImage, (screenWidth - Assets.touchImage.width) / 2.0f, 150f)
+                Assets.touchImage, (screenWidth - Assets.touchImage.width) / 2.0f,  Assets.normalizeSize(150f))
 
         }
 
 
         if (model.sharkHP > 1 && !model.isEndGame()) {
             //Move the Shark
-            if (((model.sharkPosX + model.sharkSpeedX) > 0.01 * screenWidth) && ((model.sharkPosX + model.sharkSpeedX + Assets.sharkAnimation.currentFrame.width) < 0.99 * screenWidth )){
+            if (((model.sharkPosX + model.sharkSpeedX) > 0.01 * screenWidth)
+                && ((model.sharkPosX + model.sharkSpeedX + Assets.sharkAnimation.currentFrame.width) < 0.99 * screenWidth )){
                 model.sharkPosX += model.sharkSpeedX
             }
-            if (((model.sharkPosY + model.sharkSpeedY) > 0.1 * screenHeight) && ((model.sharkPosY + model.sharkSpeedY + Assets.sharkAnimation.currentFrame.height) < 0.94 * screenHeight)){
+            if (((model.sharkPosY + model.sharkSpeedY) > 0.1 * screenHeight)
+                && ((model.sharkPosY + model.sharkSpeedY + Assets.sharkAnimation.currentFrame.height) < 0.94 * screenHeight)){
                 model.sharkPosY += model.sharkSpeedY
             }
             // Draw the shark
@@ -194,22 +194,22 @@ class MainActivity : GameActivity(), SharkView {
             //Blood
             if (model.dead){
                 graphics.drawBitmap(
-                    Assets.bloodAnimation.currentFrame, model.sharkPosX + 50f, model.sharkPosY + 30f)
+                    Assets.bloodAnimation.currentFrame, model.sharkPosX +  Assets.normalizeSize(50f), model.sharkPosY +  Assets.normalizeSize(30f))
                 if (Assets.bloodAnimation.isEnded) model.dead = false
             }
         }
         if (model.isEndGame()) {
             //Collected message
             graphics.drawBitmap(
-                Assets.collectImage, (screenWidth - Assets.collectImage.width - 30) / 2.0f, 300f)
+                Assets.collectImage, (screenWidth - Assets.collectImage.width - Assets.normalizeSize(30f)) / 2.0f, Assets.normalizeSize(308f))
 
             // Draw a coin
             graphics.drawBitmap(
-                Assets.coinAnimation.currentFrame, ((screenWidth + Assets.collectImage.width) / 2.0f) + 15,300f)
+                Assets.coinAnimation.currentFrame, ((screenWidth + Assets.collectImage.width) / 2.0f) + Assets.normalizeSize(15f),Assets.normalizeSize(300f))
 
             //Draw coin counter
             graphics.drawBitmap(
-                Assets.numberSpriteSheet.getScaledSprite (0, model.coinsCollected, 25, 25), ((screenWidth + Assets.collectImage.width - 30) / 2.0f), 304f)
+                Assets.numberSpriteSheet.getScaledSprite (0, model.coinsCollected, Assets.normalizeSize(25f).toInt(), Assets.normalizeSize(25f).toInt()), ((screenWidth + Assets.collectImage.width - Assets.normalizeSize(30f)) / 2.0f), Assets.normalizeSize(304f))
         }
 
         // Return the Bitmap for rendering

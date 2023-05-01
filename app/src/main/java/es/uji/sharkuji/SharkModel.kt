@@ -34,50 +34,50 @@ class SharkModel {
     var dir = 2
     var click = 0
 
-    var sharkPosX = 220f
-    var sharkPosY = 200f
+    var sharkPosX = Assets.normalizeSize(220f)
+    var sharkPosY = Assets.normalizeSize(200f)
     var sharkSpeed = 0f
     var sharkSpeedX = 0f
     var sharkSpeedY = 0f
 
-    var coinPosX = -100f
-    var coinPosY = 100f
+    var coinPosX = -Assets.normalizeSize(100f)
+    var coinPosY = Assets.normalizeSize(100f)
     var coinSpeedX = 0f
     var coinSpeedY = 0f
     var coinsCollected = 0
 
-    var minePosX = -100f
+    var minePosX = -Assets.normalizeSize(100f)
     var minePosY = 0f
-    var mineSpeed = 1f
+    var mineSpeed = Assets.normalizeSize(1f)
 
-    var anglerPosX = -100f
-    var anglerPosY = -200f
+    var anglerPosX = -Assets.normalizeSize(100f)
+    var anglerPosY = -Assets.normalizeSize(200f)
     var anglerSpeedX = 0f
     var anglerSpeedY = 0f
 
-    var wormPosX = -100f
+    var wormPosX = -Assets.normalizeSize(100f)
     var wormPosY = 0f
     var wormSpeedX = 0f
     var wormSpeedY = 0f
 
-    var dolphPosX = -100f
-    var dolphPosY = 300f
+    var dolphPosX = -Assets.normalizeSize(100f)
+    var dolphPosY = Assets.normalizeSize(300f)
     var dolphSpeedX = 0f
     var dolphSpeedY = 0f
 
-    var hippoPosX = -100f
-    var hippoPosY = 400f
+    var hippoPosX = -Assets.normalizeSize(100f)
+    var hippoPosY = Assets.normalizeSize(400f)
     var hippoSpeedX = 0f
     var hippoSpeedY = 0f
 
-    var submarinePosX = -100f
-    var submarineSpeedX = 0.2f
+    var submarinePosX = -Assets.normalizeSize(100f)
+    var submarineSpeedX = Assets.normalizeSize(1f)
 
     var bloodPosX = 0f
     var bloodPosY = 0f
     var bite = false
 
-    var boomPosX = -100f
+    var boomPosX = -Assets.normalizeSize(100f)
     var boomPosY = 0f
     var boom = false
     var shot = false
@@ -86,23 +86,26 @@ class SharkModel {
     var lifeTimer = 0f
     var dead = false
 
+    val limitScreen = Assets.normalizeSize(100f)
+
     fun onUpdate() {
 
-        if (sharkSpeed > 1.5f)
-            sharkSpeed -= 0.005f
+        if (sharkSpeed > Assets.normalizeSize(1.5f))
+            sharkSpeed -= Assets.normalizeSize(0.005f)
+
         if (click == 1) {
             reStart()
         }
 
         if (isPlaying()){
             if (direction == Direction.LEFT){
-                parallaxSpeedX = -0.2f
+                parallaxSpeedX = -Assets.normalizeSize(0.2f)
                 sharkSpeedX = -sharkSpeed
                 sharkSpeedY = 0f
                 dir = 1
             }
             if (direction == Direction.RIGHT){
-                parallaxSpeedX = 0.2f
+                parallaxSpeedX = Assets.normalizeSize(0.2f)
                 sharkSpeedX = sharkSpeed
                 sharkSpeedY = 0f
                 dir = 2
@@ -124,8 +127,8 @@ class SharkModel {
     fun mineCollision(screenWidth: Float, screenHeight: Float): Boolean{
 
         //Submarine Respawn
-        if (submarinePosX > screenWidth +20f)
-            submarinePosX = -100f
+        if (submarinePosX > Assets.normalizeSize(screenWidth +20f))
+            submarinePosX = -Assets.normalizeSize(100f)
 
         if (minePosY > screenHeight){
             Shoot()
@@ -145,8 +148,8 @@ class SharkModel {
         val distanceY = kotlin.math.abs(sharkY - mineY)
         val horizontal = distanceX > distanceY
         val distance = sqrt(distanceX.pow(2) + distanceY.pow(2))
-        val thresholdX = ((sharkWidth + sharkHeight + mineWidth + mineHeight) / 4.0) - 20f
-        val thresholdY = thresholdX - 40f
+        val thresholdX = ((sharkWidth + sharkHeight + mineWidth + mineHeight) / 4.0) - Assets.normalizeSize(20f)
+        val thresholdY = thresholdX - Assets.normalizeSize(40f)
 
         if ((horizontal && (distance < thresholdX) && (dir == 1 || dir == 2))
             || (!horizontal && (distance < thresholdY) && (dir == 0 || dir == 3))) {
@@ -174,7 +177,7 @@ class SharkModel {
             coinsCollected += 1
 
         if (checkFood(Assets.coinAnimation, coinPosX, coinPosY, true)
-            || (coinPosX <= -100f) || (coinPosX >= screenWidth + 100f) || (coinPosY <= -100) || (coinPosY >= screenHeight + 100f)){
+            || (coinPosX <= -limitScreen) || (coinPosX >= screenWidth + limitScreen) || (coinPosY <= -limitScreen) || (coinPosY >= screenHeight + limitScreen)){
 
             pair = randomPair()
 
@@ -189,7 +192,7 @@ class SharkModel {
         }
 
         if (checkFood(Assets.anglerAnimation, anglerPosX, anglerPosY, false)
-            || (anglerPosX <= -100f) || (anglerPosX >= screenWidth + 100f) || (anglerPosY <= -100) || (anglerPosY >= screenHeight + 100f)){
+            || (anglerPosX <= -limitScreen) || (anglerPosX >= screenWidth + limitScreen) || (anglerPosY <= -limitScreen) || (anglerPosY >= screenHeight + limitScreen)){
             Assets.bloodAnimation.restart()
             bloodPosX = anglerPosX
             bloodPosY = anglerPosY
@@ -207,7 +210,7 @@ class SharkModel {
         }
 
         if (checkFood(Assets.wormAnimation, wormPosX, wormPosY, false)
-            || (wormPosX <= -100f) || (wormPosX >= screenWidth + 100f) || (wormPosY <= -100) || (wormPosY >= screenHeight + 100f)){
+            || (wormPosX <= -limitScreen) || (wormPosX >= screenWidth + limitScreen) || (wormPosY <= -limitScreen) || (wormPosY >= screenHeight + limitScreen)){
             Assets.bloodAnimation.restart()
             bloodPosX = wormPosX
             bloodPosY = wormPosY
@@ -225,7 +228,7 @@ class SharkModel {
         }
 
         if (checkFood(Assets.dolphAnimation, dolphPosX, dolphPosY, false)
-            || (dolphPosX <= -100f) || (dolphPosX >= screenWidth + 100f) || (dolphPosY <= -100) || (dolphPosY >= screenHeight + 100f)){
+            || (dolphPosX <= -limitScreen) || (dolphPosX >= screenWidth + limitScreen) || (dolphPosY <= -limitScreen) || (dolphPosY >= screenHeight + limitScreen)){
             Assets.bloodAnimation.restart()
             bloodPosX = dolphPosX
             bloodPosY = dolphPosY
@@ -243,7 +246,7 @@ class SharkModel {
         }
 
         if (checkFood(Assets.hippoAnimation, hippoPosX, hippoPosY, false)
-            || (hippoPosX <= -100f) || (hippoPosX >= screenWidth + 100f) || (hippoPosY <= -100) || (hippoPosY >= screenHeight + 100f)){
+            || (hippoPosX <= -limitScreen) || (hippoPosX >= screenWidth + limitScreen) || (hippoPosY <= -limitScreen) || (hippoPosY >= screenHeight + limitScreen)){
             Assets.bloodAnimation.restart()
             bloodPosX = hippoPosX
             bloodPosY = hippoPosY
@@ -269,20 +272,20 @@ class SharkModel {
         var sharkX = sharkPosX + sharkWidth / 2.0
         var sharkY = sharkPosY + sharkHeight / 2.0
         if (direction == Direction.LEFT){
-            sharkX = (sharkPosX + sharkWidth / 2.0) - 50f
+            sharkX = (sharkPosX + sharkWidth / 2.0) - Assets.normalizeSize(50f)
             sharkY = sharkPosY + sharkHeight / 2.0
         }
         if (direction == Direction.RIGHT){
-            sharkX = (sharkPosX + sharkWidth / 2.0) + 50f
+            sharkX = (sharkPosX + sharkWidth / 2.0) + Assets.normalizeSize(50f)
             sharkY = sharkPosY + sharkHeight / 2.0
         }
         if (direction == Direction.UP){
             sharkX = sharkPosX + sharkWidth / 2.0
-            sharkY = (sharkPosY + sharkHeight / 2.0) - 50f
+            sharkY = (sharkPosY + sharkHeight / 2.0) - Assets.normalizeSize(50f)
         }
         if (direction == Direction.DOWN){
             sharkX = sharkPosX + sharkWidth / 2.0
-            sharkY = (sharkPosY + sharkHeight / 2.0) + 50f
+            sharkY = (sharkPosY + sharkHeight / 2.0) + Assets.normalizeSize(50f)
         }
 
         val foodWidth = foodAnimation.currentFrame.width
@@ -291,7 +294,7 @@ class SharkModel {
         val foodY = foodPosY + foodHeight / 2.0
 
         val distance = sqrt((sharkX - foodX).pow(2) + (sharkY - foodY).pow(2))
-        val thresholdShark = ((sharkWidth + sharkHeight + foodWidth + foodHeight) / 4.0) - 55f
+        val thresholdShark = ((sharkWidth + sharkHeight + foodWidth + foodHeight) / 4.0) - Assets.normalizeSize(55f)
 
         if (distance < thresholdShark) {
             if (!coin) sharkHP += 10
@@ -306,7 +309,7 @@ class SharkModel {
         var randomY = random() - 0.5
         randomY = randomY.sign * (randomY.absoluteValue + 0.2)
 
-        return Pair(randomX.toFloat(),randomY.toFloat())
+        return Pair(Assets.normalizeSize(randomX.toFloat()),Assets.normalizeSize(randomY.toFloat()))
     }
 
     fun Shoot(){
@@ -314,9 +317,9 @@ class SharkModel {
         minePosX = submarinePosX +20f
         minePosY = 0f
 
-        if (sharkPosY < 60f){ //Don't shoot if shark is close to submarine
-            minePosX = -100f
-            minePosY = 300f
+        if (sharkPosY < Assets.normalizeSize(60f)){ //Don't shoot if shark is close to submarine
+            minePosX = -Assets.normalizeSize(100f)
+            minePosY = Assets.normalizeSize(300f)
         }
     }
 
@@ -336,8 +339,8 @@ class SharkModel {
         }
         Assets.lifeImage = Bitmap.createScaledBitmap(
             Assets.originalLifeImage,
-            Assets.originalLifeImage.width * sharkHP/100,
-            Assets.originalLifeImage.height,
+            Assets.normalizeSize(Assets.originalLifeImage.width * sharkHP/100f).toInt(),
+            Assets.normalizeSize(Assets.originalLifeImage.height.toFloat()).toInt() ,
             false)
     }
     private fun reStart() {
@@ -345,43 +348,56 @@ class SharkModel {
 
         dir = 2
 
-        sharkPosX = 220f
-        sharkPosY = 200f
+        sharkPosX = Assets.normalizeSize(220f)
+        sharkPosY = Assets.normalizeSize(200f)
         sharkSpeed = 0f
         sharkSpeedX = 0f
         sharkSpeedY = 0f
 
-        coinPosX = -100f
-        coinPosY = 100f
+        coinPosX = -Assets.normalizeSize(100f)
+        coinPosY = Assets.normalizeSize(100f)
         coinSpeedX = 0f
         coinSpeedY = 0f
         coinsCollected = 0
 
-        minePosX = -100f
+        minePosX = -Assets.normalizeSize(100f)
         minePosY = 0f
-        mineSpeed = 1f
+        mineSpeed = Assets.normalizeSize(1f)
 
-        anglerPosX = -100f
-        anglerPosY = -200f
+        anglerPosX = -Assets.normalizeSize(100f)
+        anglerPosY = -Assets.normalizeSize(200f)
         anglerSpeedX = 0f
         anglerSpeedY = 0f
 
-        wormPosX = -100f
+        wormPosX = -Assets.normalizeSize(100f)
         wormPosY = 0f
         wormSpeedX = 0f
         wormSpeedY = 0f
 
-        dolphPosX = -100f
-        dolphPosY = 300f
+        dolphPosX = -Assets.normalizeSize(100f)
+        dolphPosY = Assets.normalizeSize(300f)
         dolphSpeedX = 0f
         dolphSpeedY = 0f
 
-        hippoPosX = -100f
-        hippoPosY = 400f
+        hippoPosX = -Assets.normalizeSize(100f)
+        hippoPosY = Assets.normalizeSize(400f)
         hippoSpeedX = 0f
         hippoSpeedY = 0f
 
-        submarinePosX = -100f
+        submarinePosX = -Assets.normalizeSize(100f)
+
+        bloodPosX = 0f
+        bloodPosY = 0f
+        bite = false
+
+        boomPosX = -Assets.normalizeSize(100f)
+        boomPosY = 0f
+        boom = false
+        shot = false
+
+        sharkHP = 100
+        lifeTimer = 0f
+        dead = false
         Assets.sharkAnimation = Assets.sharkAnimationRight
         direction = Direction.RIGHT
         state = GameState.PLAYING
